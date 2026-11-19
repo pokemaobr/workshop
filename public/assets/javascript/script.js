@@ -37,4 +37,4 @@ document.querySelectorAll('a[href="#inscricao"]').forEach((link) => {
   });
 });
 
-updateRegistration('09/11/2026');
+updateRegistration('23/11/2026');
