@@ -1581,3 +1581,191 @@ body {
         font-size: 11px
     }
 }
+
+
+/* Social proof and contact additions */
+.proof-section {
+    background: #f7f8ff;
+    border-top: 1px solid var(--line);
+}
+
+.proof-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .75fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.proof-copy h2 {
+    font-size: clamp(40px, 4.6vw, 62px);
+    max-width: 650px;
+    margin-bottom: 22px;
+}
+
+.proof-lede {
+    color: #5e6c77;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.proof-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid #ccd5ee;
+    border-bottom: 1px solid #ccd5ee;
+    margin: 32px 0 22px;
+}
+
+.proof-metrics div {
+    padding: 16px 18px 16px 0;
+    border-right: 1px solid #ccd5ee;
+}
+
+.proof-metrics div:nth-child(3n) {
+    border-right: 0;
+    padding-left: 18px;
+}
+
+.proof-metrics div:nth-child(n+4) {
+    border-top: 1px solid #ccd5ee;
+}
+
+.proof-metrics div:nth-child(4) {
+    padding-left: 0;
+}
+
+.proof-metrics div:nth-child(5) {
+    padding-left: 18px;
+}
+
+.proof-metrics strong,
+.proof-metrics span {
+    display: block;
+}
+
+.proof-metrics strong {
+    color: var(--blue);
+    font-family: "Space Grotesk";
+    font-size: clamp(22px, 2.2vw, 32px);
+    letter-spacing: -.05em;
+}
+
+.proof-metrics span {
+    color: #68747c;
+    font-size: 11px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.proof-context,
+.proof-caption {
+    color: #69757b;
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: 610px;
+}
+
+.proof-context strong {
+    color: var(--ink);
+}
+
+.proof-caption {
+    color: #8a959a;
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+.proof-image-wrap {
+    margin: 0;
+    padding: 18px 18px 14px;
+    background: var(--white);
+    border: 1px solid #d9def0;
+    box-shadow: 0 18px 50px rgba(27, 55, 125, .12);
+    transform: rotate(1.2deg);
+}
+
+.proof-image-wrap img {
+    display: block;
+    width: 100%;
+    max-height: 700px;
+    object-fit: contain;
+    object-position: top center;
+    background: #fff;
+}
+
+.proof-image-wrap figcaption {
+    color: #7b858a;
+    font-size: 10px;
+    margin-top: 11px;
+    text-align: center;
+}
+
+.offer-contact {
+    color: #66727a;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 26px;
+}
+
+.offer-contact a,
+.faq-list a {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.whatsapp-link {
+    display: block;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 17px auto 0;
+    text-align: center;
+}
+
+.registration-payment-note {
+    margin-top: 9px;
+}
+
+@media (max-width: 950px) {
+    .proof-grid {
+        grid-template-columns: 1fr .8fr;
+        gap: 46px;
+    }
+}
+
+@media (max-width: 720px) {
+    .proof-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+    .proof-image-wrap {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .proof-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proof-metrics div:nth-child(3n) {
+        border-right: 1px solid #ccd5ee;
+        padding-left: 0;
+    }
+
+    .proof-metrics div:nth-child(2n) {
+        border-right: 0;
+        padding-left: 18px;
+    }
+
+    .proof-metrics div:nth-child(n+3) {
+        border-top: 1px solid #ccd5ee;
+    }
+
+    .proof-metrics div:nth-child(4) {
+        padding-left: 18px;
+    }
+}
