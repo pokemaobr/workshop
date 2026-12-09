@@ -97,12 +97,81 @@ if (initiallySelected) {
 }
 
 // Opcional: GA4 para medir conversão por data selecionada
- if (typeof gtag === 'function') {
-   registrationLink.addEventListener('click', () => {
-     gtag('event', 'inscricao_click', {
-       event_category: 'cta',
-       event_label: selectedDate.textContent,
-       value: 1,
-     });
-   });
- }
+if (typeof gtag === 'function') {
+  registrationLink.addEventListener('click', () => {
+    gtag('event', 'inscricao_click', {
+      event_category: 'cta',
+      event_label: selectedDate.textContent,
+      value: 1,
+    });
+  });
+}
+
+// ==============================
+// Pix – copiar código e chave
+// ==============================
+(function initPixCopy() {
+  const pixBox = document.querySelector('#pix-box');
+  if (!pixBox) return;
+
+  // Elementos
+  const inputPayload = document.querySelector('#pix-payload');
+  const inputCNPJ = document.querySelector('#pix-cnpj');
+  const btnCopyPayload = document.querySelector('#copy-pix-payload');
+  const btnCopyCNPJ = document.querySelector('#copy-pix-cnpj');
+  const feedback = document.querySelector('#copy-feedback');
+
+  // Valores de segurança vindos do HTML (data-*)
+  const payloadValue = pixBox.getAttribute('data-pix-payload') || inputPayload?.value || '';
+  const cnpjValue = pixBox.getAttribute('data-pix-cnpj') || inputCNPJ?.value || '';
+
+  function announce(msg) {
+    if (feedback) {
+      feedback.textContent = msg;
+    } else {
+      // Fallback mínimo
+      console.log(msg);
+    }
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      // Fallback para seleção manual
+      return false;
+    }
+  }
+
+  function fallbackSelectAndCopy(inputEl, text) {
+    if (!inputEl) return false;
+    try {
+      inputEl.removeAttribute('readonly');
+      inputEl.value = text;
+      inputEl.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      inputEl.setAttribute('readonly', 'readonly');
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  btnCopyPayload?.addEventListener('click', async () => {
+    const text = payloadValue.trim();
+    const ok = await copyToClipboard(text) || fallbackSelectAndCopy(inputPayload, text);
+    announce(ok ? 'Código Pix (copia e cola) copiado!' : 'Não foi possível copiar automaticamente. Selecione e copie o código manualmente.');
+    // Opcional: pequeno feedback visual
+    btnCopyPayload.disabled = true;
+    setTimeout(() => (btnCopyPayload.disabled = false), 700);
+  });
+
+  btnCopyCNPJ?.addEventListener('click', async () => {
+    const text = cnpjValue.trim();
+    const ok = await copyToClipboard(text) || fallbackSelectAndCopy(inputCNPJ, text);
+    announce(ok ? 'Chave Pix CNPJ copiada!' : 'Não foi possível copiar automaticamente. Selecione e copie a chave manualmente.');
+    btnCopyCNPJ.disabled = true;
+    setTimeout(() => (btnCopyCNPJ.disabled = false), 700);
+  });
+})();
